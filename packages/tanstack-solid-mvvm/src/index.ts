@@ -1,0 +1,27 @@
+/**
+ * The shell between TanStack Start (Solid) and an MVVM application.
+ *
+ * Nothing here is business logic: the ViewModel contract comes in through
+ * [[createShell]]. The server entry lives in `tanstack-solid-mvvm/server`,
+ * apart, because it only exists on the server.
+ *
+ * @packageDocumentation
+ */
+export type { RouterContext, ServerContext } from './context';
+export type {
+  ErrorScreenConfig,
+  ErrorScreenProps,
+  HtmlAttributes,
+  LocaleConfig,
+  Navigator,
+  PageContract,
+  PageOutcome,
+  RawPageRequest,
+  ShellConfig,
+  SiteConfig,
+} from './contract';
+export { PageStatusError, failureOf, type PageFailure } from './failure';
+export { requestHeader, type RequestScope } from './request';
+export { type RouteArgs, type ScreenMeta, type ScreenOptions } from './screen';
+export { errorAdapter } from './serialization';
+export { createShell } from './shell';

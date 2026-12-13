@@ -1,0 +1,46 @@
+{
+  "name": "tanstack-wintertc-adapter",
+  "version": "0.1.0",
+  "description": "Serves a TanStack Start build on WinterTC runtimes (txiki.js and Bun): pure-JS AsyncLocalStorage, async lowered in the bundle, and an AST build gate. Zero lines of diff in TanStack.",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "keywords": [
+    "tanstack",
+    "tanstack-start",
+    "txiki",
+    "tjs",
+    "bun",
+    "wintertc",
+    "wintercg",
+    "ssr",
+    "adapter"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./runtime/als": "./src/runtime/als.ts",
+    "./runtime/stream-stub": "./src/runtime/stream-stub.ts",
+    "./runtime/tjs": "./src/runtime/tjs.ts",
+    "./runtime/bun": "./src/runtime/bun.ts",
+    "./solid": "./src/solid.tsx",
+    "./vite": "./src/vite.ts"
+  },
+  "bin": {
+    "tanstack-wintertc": "./src/cli.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "oxc-parser": "0.160.0"
+  },
+  "peerDependencies": {
+    "@tanstack/solid-router": ">=1.170",
+    "solid-js": ">=1.9",
+    "vite": ">=8"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

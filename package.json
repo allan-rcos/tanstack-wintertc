@@ -1,0 +1,16 @@
+{
+  "name": "tanstack-wintertc",
+  "version": "0.1.0",
+  "description": "TanStack Start on WinterTC runtimes: the runtime adapter, the MVVM shell and the logger, as one workspace.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "bun run --filter '*' test"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

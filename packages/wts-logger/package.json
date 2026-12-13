@@ -1,0 +1,39 @@
+{
+  "name": "wts-logger",
+  "version": "0.1.0",
+  "description": "Structured logging for WinterTC runtimes: factory-created named loggers, structured fields, Serilog-style pluggable sinks and injectable runtime ports.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "keywords": [
+    "logger",
+    "logging",
+    "structured-logging",
+    "serilog",
+    "loglevel",
+    "wintercg",
+    "wintertc"
+  ],
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "bun build src/index.ts --outfile dist/index.mjs --target=node --packages external && tsc --emitDeclarationOnly && node scripts/verify-bundle.mjs",
+    "prepare": "bun run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "loglevel": "^1.9.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7",
+    "vitest": "^3"
+  }
+}

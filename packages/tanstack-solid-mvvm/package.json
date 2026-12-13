@@ -1,0 +1,30 @@
+{
+  "name": "tanstack-solid-mvvm",
+  "version": "0.1.0",
+  "description": "The shell between TanStack Start (Solid) and an MVVM application: a screen route that wires loader, ViewModel and View; the document; outcome screens; locale in the URL; a per-request logger; the server entry. No business logic — the ViewModel contract comes in through configuration.",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "keywords": [
+    "tanstack",
+    "tanstack-start",
+    "solid",
+    "mvvm",
+    "ssr",
+    "wintertc"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@tanstack/solid-router": ">=1.170",
+    "@tanstack/solid-start": ">=1.169",
+    "solid-js": ">=1.9",
+    "tanstack-wintertc-adapter": "*",
+    "wts-logger": "*"
+  }
+}
