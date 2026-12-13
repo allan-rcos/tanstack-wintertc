@@ -21,7 +21,7 @@ export type {
   SiteConfig,
 } from './contract';
 export { PageStatusError, failureOf, type PageFailure } from './failure';
-export { requestHeader, type RequestScope } from './request';
+export { currentRequestScope, requestHeader, type RequestScope } from './request';
 export { type RouteArgs, type ScreenMeta, type ScreenOptions } from './screen';
 export { errorAdapter } from './serialization';
 export { createShell } from './shell';

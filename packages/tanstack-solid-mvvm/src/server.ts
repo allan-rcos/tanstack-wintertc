@@ -79,6 +79,16 @@ function withForwardedProto(request: Request): Request {
 export interface AppServerOptions {
   /** The root logger's name in the log lines (`logger` in the JSON). */
   service: string;
+  /**
+   * Answers a request **before** the router sees the URL. Return `null` to let
+   * it through.
+   *
+   * It exists for what the router cannot emit. A `redirect()` is always 307,
+   * and an address that is never coming back needs **301** — a 307 asks the
+   * browser to keep asking forever. The request scope is already open here, so
+   * the answer is logged like any other.
+   */
+  before?: (scope: { request: Request; url: URL; log: Logger }) => Response | null | undefined;
 }
 
 /**
@@ -127,6 +137,15 @@ export function appServerEntry(options: AppServerOptions) {
       const scope = { log, requestId, clientIp: clientIp(request), http };
       attachRequestScope(incoming, scope);
       if (request !== incoming) attachRequestScope(request, scope);
+
+      const early = options.before?.({ request, url, log });
+      if (early) {
+        log.info('answered before routing', {
+          status: early.status,
+          location: early.headers.get('location') ?? undefined,
+        });
+        return early;
+      }
 
       // Reaches the routes as `args.serverContext`, at the TOP of the loader
       // arguments — not inside `args.context`.

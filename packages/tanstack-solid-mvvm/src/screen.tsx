@@ -147,7 +147,7 @@ export function createScreenKit<L extends string, Req extends { log: Logger }, R
     } catch (error) {
       if (isRouterSignal(error)) throw error;
 
-      const outcome = config.page.failure(error);
+      const outcome = config.page.failure(error, request);
 
       // Sending someone who is not signed in to the login page is not a
       // failure: it is the normal path.

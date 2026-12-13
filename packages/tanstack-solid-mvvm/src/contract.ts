@@ -39,8 +39,15 @@ export type PageOutcome<Reason> =
 export interface PageContract<Req extends { log: Logger }, Reason> {
   /** Builds the app's `PageRequest`. Its `log` is the one that records the outcome. */
   request: (raw: RawPageRequest) => Req;
-  /** Decides what a loader failure means. */
-  failure: (error: unknown) => PageOutcome<Reason>;
+  /**
+   * Decides what a loader failure means.
+   *
+   * It receives the request because the outcome can depend on it: sending
+   * someone whose session expired to the login page needs the address to come
+   * back to. An app that does not care takes one parameter and ignores the
+   * second.
+   */
+  failure: (error: unknown, request: Req) => PageOutcome<Reason>;
 }
 
 /** What the app's error screen receives about the failure. */
