@@ -13,7 +13,6 @@ export type {
   ErrorScreenProps,
   HtmlAttributes,
   LocaleConfig,
-  Navigator,
   PageContract,
   PageOutcome,
   RawPageRequest,
@@ -21,6 +20,7 @@ export type {
   SiteConfig,
 } from './contract';
 export { PageStatusError, failureOf, type PageFailure } from './failure';
+export type { Navigator } from './navigator';
 export { currentRequestScope, requestHeader, type RequestScope } from './request';
 export { type RouteArgs, type ScreenMeta, type ScreenOptions } from './screen';
 export { errorAdapter } from './serialization';

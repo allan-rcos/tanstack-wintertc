@@ -13,8 +13,9 @@
 import type { Component } from 'solid-js';
 import type { Logger } from 'wts-logger';
 
-/** Takes the user to another address without knowing routes: the ViewModel builds the `href`. */
-export type Navigator = (href: string) => void;
+// The navigation boundary has its own module, because the reason it is not a
+// field of the request is longer than the type: see `navigator.ts`.
+export type { Navigator } from './navigator';
 
 /** What the shell knows about the request, for the app to build its `PageRequest`. */
 export interface RawPageRequest {

@@ -36,7 +36,8 @@ import screenChunks from 'virtual:screen-chunks';
 import type { Logger } from 'wts-logger';
 
 import type { RouterContext, ServerContext } from './context';
-import type { Navigator, ShellConfig } from './contract';
+import type { ShellConfig } from './contract';
+import type { Navigator } from './navigator';
 import { PageStatusError } from './failure';
 import { requestHeaders } from './request';
 
