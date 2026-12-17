@@ -13,6 +13,8 @@
 import type { Component } from 'solid-js';
 import type { Logger } from 'wts-logger';
 
+import type { CookieRelay } from './request';
+
 // The navigation boundary has its own module, because the reason it is not a
 // field of the request is longer than the type: see `navigator.ts`.
 export type { Navigator } from './navigator';
@@ -27,6 +29,11 @@ export interface RawPageRequest {
   params: Record<string, string>;
   /** The request's logger on the server; `undefined` in the browser. */
   log: Logger | undefined;
+  /**
+   * Returns a `Set-Cookie` to the browser; `undefined` in the browser. An app
+   * that renews the session inside a loader **must** wire it: see `cookieRelay`.
+   */
+  setCookie: CookieRelay | undefined;
 }
 
 /** The outcome of a failure, decided by the ViewModel. */

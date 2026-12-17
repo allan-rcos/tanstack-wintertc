@@ -21,7 +21,13 @@ export type {
 } from './contract';
 export { PageStatusError, failureOf, type PageFailure } from './failure';
 export type { Navigator } from './navigator';
-export { currentRequestScope, requestHeader, type RequestScope } from './request';
+export {
+  cookieRelay,
+  currentRequestScope,
+  requestHeader,
+  type CookieRelay,
+  type RequestScope,
+} from './request';
 export { type RouteArgs, type ScreenMeta, type ScreenOptions } from './screen';
 export { errorAdapter } from './serialization';
 export { createShell } from './shell';

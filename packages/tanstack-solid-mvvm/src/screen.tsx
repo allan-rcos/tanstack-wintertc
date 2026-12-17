@@ -39,7 +39,7 @@ import type { RouterContext, ServerContext } from './context';
 import type { ShellConfig } from './contract';
 import type { Navigator } from './navigator';
 import { PageStatusError } from './failure';
-import { requestHeaders } from './request';
+import { cookieRelay, requestHeaders } from './request';
 
 /** The slice of the loader arguments the shell uses. */
 export interface RouteArgs {
@@ -141,6 +141,7 @@ export function createScreenKit<L extends string, Req extends { log: Logger }, R
       url: args.location.publicHref,
       params: args.params,
       log: args.serverContext?.log,
+      setCookie: cookieRelay(),
     });
 
     try {

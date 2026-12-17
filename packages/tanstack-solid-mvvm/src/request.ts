@@ -18,7 +18,12 @@
  * @packageDocumentation
  */
 import { createIsomorphicFn } from '@tanstack/solid-start';
-import { getRequest, getRequestHeader, getRequestHeaders } from '@tanstack/solid-start/server';
+import {
+  appendResponseHeader,
+  getRequest,
+  getRequestHeader,
+  getRequestHeaders,
+} from '@tanstack/solid-start/server';
 import type { Logger } from 'wts-logger';
 
 /** What the server knows about an in-flight request. */
@@ -79,6 +84,25 @@ export const requestHeader = createIsomorphicFn()
 export const requestHeaders = createIsomorphicFn()
   .server((): Headers | undefined => getRequestHeaders() as unknown as Headers)
   .client((): Headers | undefined => undefined);
+
+/** Hands whole `Set-Cookie` headers back to the browser. */
+export type CookieRelay = (cookies: readonly string[]) => void;
+
+/**
+ * The channel that returns a `Set-Cookie` to the browser; `undefined` in the
+ * browser, where the agent itself stores what the API sends.
+ *
+ * It exists because a loader can renew a session during SSR: the API answers
+ * the **server**, and without this the new cookie dies there — the user goes on
+ * with the old token until the next page sends them to the login screen.
+ *
+ * Each cookie is its own header: joined by commas, `Expires` breaks the parse.
+ */
+export const cookieRelay = createIsomorphicFn()
+  .server((): CookieRelay | undefined => (cookies) => {
+    for (const cookie of cookies) appendResponseHeader('set-cookie', cookie);
+  })
+  .client((): CookieRelay | undefined => undefined);
 
 /**
  * The content of a `<meta>` the server wrote into the `<head>`.
