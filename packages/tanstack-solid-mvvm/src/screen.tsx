@@ -24,6 +24,8 @@
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference
 /// <reference path="./virtual.d.ts" />
 import {
+  isNotFound,
+  isRedirect,
   lazyRouteComponent,
   notFound,
   redirect,
@@ -55,10 +57,15 @@ export interface ScreenMeta {
   description?: string;
 }
 
-/** Whether the value is the router's own signal (redirect/notFound), not a failure. */
+/**
+ * Whether the value is the router's own signal (redirect/notFound), not a failure.
+ *
+ * The router's own predicates, not a duck-typed flag: a `redirect()` is a
+ * `Response` carrying `options`, with no `isRedirect` field, so a check for
+ * that field let every redirect thrown by a loader fall through as a 500.
+ */
 function isRouterSignal(error: unknown): boolean {
-  const marked = error as { isRedirect?: boolean; isNotFound?: boolean } | null;
-  return marked?.isRedirect === true || marked?.isNotFound === true;
+  return isRedirect(error) || isNotFound(error);
 }
 
 /** What a screen uses from its ViewModel module. */
