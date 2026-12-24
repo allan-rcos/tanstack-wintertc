@@ -34,7 +34,7 @@ import {
   useRouteContext,
 } from '@tanstack/solid-router';
 import { Show, type Component, type JSX } from 'solid-js';
-import screenChunks from 'virtual:screen-chunks';
+import screenChunks, { styles as screenStyles } from 'virtual:screen-chunks';
 import type { Logger } from 'wts-logger';
 
 import type { RouterContext, ServerContext } from './context';
@@ -186,7 +186,11 @@ export function createScreenKit<L extends string, Req extends { log: Logger }, R
   function head(
     meta: ScreenMeta | undefined,
     imports: ReadonlyArray<() => Promise<unknown>>,
-  ): { meta: Array<Record<string, string>>; links: Array<Record<string, string>> } {
+  ): {
+    meta: Array<Record<string, string>>;
+    links: Array<Record<string, string>>;
+    styles: Array<Record<string, string>>;
+  } {
     const title = pageTitle(meta?.title);
     const description = meta?.description ?? site.description;
     const chunks = new Set(
@@ -202,7 +206,16 @@ export function createScreenKit<L extends string, Req extends { log: Logger }, R
         { name: 'twitter:title', content: title },
         { name: 'twitter:description', content: description },
       ],
-      links: [...chunks].map((href) => ({ rel: 'modulepreload', href })),
+      links: [...chunks]
+        .filter((href) => !href.endsWith('.css'))
+        .map((href) => ({ rel: 'modulepreload', href })),
+      // The screen's CSS Modules, inline: the router writes route `styles`
+      // AFTER the global stylesheet, so they keep winning ties against Bulma,
+      // and the first paint already has them (see `screenPreload`).
+      styles: [...chunks].flatMap((href) => {
+        const children = screenStyles[href];
+        return children === undefined ? [] : [{ 'data-href': href, children }];
+      }),
     };
   }
 
