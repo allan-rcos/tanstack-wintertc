@@ -63,6 +63,11 @@ function clientIp(request: Request): string | undefined {
  * The request with the scheme the proxy reported. Behind a TLS proxy the
  * connection arrives as `http:`, and the canonical would have the wrong scheme.
  *
+ * The init is spelled out instead of passing the request itself: a body is a
+ * stream, and the Fetch spec requires `duplex: 'half'` to build a request from
+ * one. Bun lets it slide; txiki throws, and every `POST` with a body behind the
+ * proxy answered 500.
+ *
  * @param request The incoming request.
  */
 function withForwardedProto(request: Request): Request {
@@ -72,7 +77,19 @@ function withForwardedProto(request: Request): Request {
   const url = new URL(request.url);
   if (url.protocol === `${proto}:`) return request;
   url.protocol = `${proto}:`;
-  return new Request(url, request);
+
+  const init: RequestInit & { duplex?: 'half' } = {
+    method: request.method,
+    headers: request.headers,
+    signal: request.signal,
+    redirect: request.redirect,
+  };
+  if (request.body !== null) {
+    init.body = request.body;
+    init.duplex = 'half';
+  }
+
+  return new Request(url, init);
 }
 
 /** What the app decides about the entry. */
