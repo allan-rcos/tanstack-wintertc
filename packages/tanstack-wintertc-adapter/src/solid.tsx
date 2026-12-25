@@ -30,11 +30,14 @@ import { onCleanup, onMount } from 'solid-js';
  *
  * ## What it lets through, on purpose
  *
- * Clicks with a modifier (open in a new tab), `target`, `download` and links to
- * another origin. In all of them the browser does the right thing and
- * intercepting would break it.
+ * Clicks with a modifier (open in a new tab), `target`, `download`, links to
+ * another origin and the ones `reload` names. In all of them the browser does
+ * the right thing and intercepting would break it.
+ *
+ * @param props.reload Whether an address of this origin must load a new
+ *   document instead of navigating through the router.
  */
-export function InterceptLinks(): null {
+export function InterceptLinks(props: { reload?: (url: URL) => boolean }): null {
   const router = useRouter();
 
   onMount(() => {
@@ -46,6 +49,7 @@ export function InterceptLinks(): null {
       if (!anchor) return;
       if (anchor.target || anchor.hasAttribute('download')) return;
       if (anchor.origin !== location.origin) return;
+      if (props.reload?.(new URL(anchor.href))) return;
 
       event.preventDefault();
       router.history.push(anchor.pathname + anchor.search + anchor.hash);

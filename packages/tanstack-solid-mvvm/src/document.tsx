@@ -47,6 +47,7 @@ import type { RouterContext } from './context';
 import type { HtmlAttributes, ShellConfig } from './contract';
 import { failureOf } from './failure';
 import { currentRequestScope, metaContent } from './request';
+import { changesLocale } from './routing';
 
 /** The `<meta>` that carries the caller's IP to the browser. */
 const CLIENT_IP_META = 'mvvm-client-ip';
@@ -134,11 +135,15 @@ export function createDocumentKit<L extends string, Req extends { log: Logger },
 
   /** The root's `component`: what must run in the browser. */
   function Root(): JSX.Element {
+    const context = useRouteContext({ strict: false }) as () => RouterContext<L>;
     onMount(() => config.onClientMount?.({ clientIp: clientIpOfRequest() }));
 
     return (
       <>
-        <InterceptLinks />
+        {/* Another locale is another document: see `changesLocale`. */}
+        <InterceptLinks
+          reload={(url) => changesLocale(config.locales, context().locale(), url.pathname)}
+        />
         <Outlet />
       </>
     );

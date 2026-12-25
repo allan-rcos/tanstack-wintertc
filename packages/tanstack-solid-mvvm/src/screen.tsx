@@ -42,6 +42,7 @@ import type { ShellConfig } from './contract';
 import type { Navigator } from './navigator';
 import { PageStatusError } from './failure';
 import { cookieRelay, requestHeaders } from './request';
+import { changesLocale } from './routing';
 
 /** The slice of the loader arguments the shell uses. */
 export interface RouteArgs {
@@ -243,7 +244,10 @@ export function createScreenKit<L extends string, Req extends { log: Logger }, R
           const log = context()
             .log.child(options.name)
             .with({ requestId: context().requestId, route: context().publicHref() });
-          const go: Navigator = (href) => void navigate({ href });
+          const go: Navigator = (href) => {
+            if (changesLocale(config.locales, context().locale(), href)) location.assign(href);
+            else void navigate({ href });
+          };
 
           // ONCE per mount, in a `const`: `vm={factory(data())}` in the JSX
           // becomes a getter in Solid and rebuilds the ViewModel on every read.

@@ -56,6 +56,9 @@ fails outside the router — before there is any route to render.
   wrapping `createRoute` costs the link typing.
 - The per-request logger travels in a `WeakMap` keyed by the `Request`, never
   in a `beforeLoad` (its context is dehydrated, and the `Logger` has methods).
+- An address in another locale loads a new document, from a link or from the
+  ViewModel's `navigate`: `/x` and `/en-US/x` are the same route, and the
+  router would keep the mounted screen in the old locale.
 - The `<html>` attributes are a closed set (`data-theme`, `class`, `dir`),
   written one by one: a spread on `<html>` shifts the hydration keys, and the
   old title stays in the document on every client-side navigation.

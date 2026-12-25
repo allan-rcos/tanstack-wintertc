@@ -15,8 +15,28 @@
 import type { Logger } from 'wts-logger';
 
 import type { RouterContext } from './context';
-import type { ShellConfig } from './contract';
+import type { LocaleConfig, ShellConfig } from './contract';
 import { currentRequestScope } from './request';
+
+/**
+ * Whether an address is in another locale than the current one.
+ *
+ * Such an address loads a new document instead of navigating through the
+ * router. The `rewrite` strips the prefix, so `/x` and `/en-US/x` are the SAME
+ * route: the screen would stay mounted, with every text in the old locale under
+ * the new address, and the `<html lang>` is not re-rendered in the browser.
+ *
+ * @param locales The app's locales.
+ * @param current The locale of the document.
+ * @param href    The address, with or without the prefix.
+ */
+export function changesLocale<L extends string>(
+  locales: LocaleConfig<L>,
+  current: L,
+  href: string,
+): boolean {
+  return locales.split(href).locale !== current;
+}
 
 /**
  * The router pieces, bound to the app's configuration.
